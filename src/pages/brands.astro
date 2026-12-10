@@ -1,0 +1,181 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PromoCopyButton from '@/components/PromoCopyButton.astro';
+import { SITE } from '@/data/site';
+import { BRANDS } from '@/data/brands';
+---
+
+<BaseLayout
+  title={`全部机场品牌名录（30家官网入口与套餐汇总）｜${SITE.name}`}
+  description="完整收录30家翻墙机场品牌的官方入口、优惠码、基础套餐价格与流量配额，支持快速核对。"
+  canonicalPath="/brands/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span aria-current="page">全部品牌名录</span>
+      </nav>
+      <h1>全部机场品牌名录（{BRANDS.length} 家）</h1>
+      <p class="page-hero__desc">
+        每家品牌均保留原始官网入口与已核对套餐字段；存在优惠码或周期歧义的字段不擅自补造，均以官网下单页为准。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad" data-pagefind-body>
+    <div class="container">
+      <div class="brands-grid">
+        {
+          BRANDS.map((b) => (
+            <article id={b.id} class="brand-card">
+              <div class="brand-card__head">
+                <span class="brand-card__rank">#{String(b.rank).padStart(2, '0')}</span>
+                <h2>{b.name}</h2>
+                <span class="brand-card__en">{b.enName}</span>
+              </div>
+              <p class="brand-card__tag">{b.shortTag}</p>
+              <p class="brand-card__desc">{b.summary}</p>
+              <ul class="brand-card__plans">
+                {b.plans.map((p) => (
+                  <li>
+                    <span>{p.name}</span>
+                    <strong>{p.priceDisplay} · {p.trafficDisplay}（{p.cycleLabel}）</strong>
+                  </li>
+                ))}
+              </ul>
+              <div class="brand-card__foot">
+                {b.promoCode && <PromoCopyButton code={b.promoCode} note={b.promoNote} />}
+                <div class="brand-card__actions">
+                  {b.reviewSlug && (
+                    <a href={b.reviewSlug} class="btn btn-outline btn-sm">评测</a>
+                  )}
+                  <a
+                    href={b.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    class="btn btn-primary btn-sm"
+                  >
+                    前往官网 →
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-block: 36px 28px;
+    background: linear-gradient(180deg, var(--bg-sand) 0%, var(--bg-ivory) 100%);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .breadcrumbs {
+    display: flex;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--text-mist);
+    margin-bottom: 12px;
+  }
+  .page-hero h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    color: var(--brand-deep);
+  }
+  .page-hero__desc {
+    margin: 0;
+    color: var(--text-muted);
+    max-width: 720px;
+  }
+  .brands-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 768px) {
+    .brands-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1180px) {
+    .brands-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .brand-card {
+    padding: 22px;
+    border-radius: var(--radius-md);
+    background: var(--bg-warm);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-margin-top: 90px;
+  }
+  .brand-card__head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand-card__rank {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--brand-ocean);
+  }
+  .brand-card__head h2 {
+    margin: 0;
+    font-size: 1.18rem;
+    color: var(--brand-deep);
+  }
+  .brand-card__en {
+    font-size: 0.8rem;
+    color: var(--text-mist);
+  }
+  .brand-card__tag {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--brand-ocean);
+  }
+  .brand-card__desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .brand-card__plans {
+    list-style: none;
+    margin: 4px 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+  .brand-card__plans li {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--bg-ivory);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-card__foot {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .brand-card__actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-sm {
+    min-height: 38px;
+    padding: 6px 14px;
+    font-size: 0.84rem;
+  }
+</style>

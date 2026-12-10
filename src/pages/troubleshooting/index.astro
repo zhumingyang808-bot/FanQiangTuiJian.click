@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+
+const items = await getCollection('articles', ({ data }) => data.category === 'troubleshooting' && data.status !== 'draft');
+---
+
+<BaseLayout
+  title={`翻墙故障排查指南｜节点超时、订阅失败与晚高峰慢｜${SITE.name}`}
+  description="针对节点全部超时、热点能用宽带失败、晚高峰卡顿、订阅导入失败及已连接打不开网页等常见故障提供排查步骤。"
+  canonicalPath="/troubleshooting/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span aria-current="page">故障排查</span>
+      </nav>
+      <h1>常见网络与客户端故障排查</h1>
+      <p class="page-hero__desc">按故障表现 → 可能原因 → 检查顺序 → 恢复验证的结构化步骤快速定位问题。</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="grid-cards">
+        {
+          items.map((a) => (
+            <a href={a.data.permalink} class="item-card">
+              <span class="item-card__tag">{a.data.categoryLabel}</span>
+              <h2>{a.data.title}</h2>
+              <p>{a.data.description}</p>
+              <span class="item-card__cta">查看排查步骤 →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 36px 28px; background: linear-gradient(180deg, var(--bg-sand) 0%, var(--bg-ivory) 100%); border-bottom: 1px solid var(--border-light); }
+  .breadcrumbs { display: flex; gap: 8px; font-size: 0.86rem; color: var(--text-mist); margin-bottom: 12px; }
+  .page-hero h1 { margin: 0 0 10px; font-family: var(--font-serif); color: var(--brand-deep); }
+  .page-hero__desc { margin: 0; color: var(--text-muted); max-width: 720px; }
+  .grid-cards { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 768px) { .grid-cards { grid-template-columns: repeat(2, 1fr); } }
+  .item-card { padding: 22px; border-radius: var(--radius-md); background: var(--bg-warm); border: 1px solid var(--border-light); color: var(--text-main); display: flex; flex-direction: column; gap: 8px; }
+  .item-card__tag { font-size: 0.76rem; font-weight: 700; color: var(--brand-ocean); }
+  .item-card h2 { margin: 0; font-family: var(--font-serif); font-size: 1.18rem; color: var(--brand-deep); }
+  .item-card p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+  .item-card__cta { margin-top: auto; font-weight: 600; color: var(--brand-ocean); font-size: 0.88rem; }
+</style>

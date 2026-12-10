@@ -1,0 +1,89 @@
+---
+interface Props {
+  variant?: 'lockup' | 'icon';
+  theme?: 'light' | 'dark';
+  size?: 'sm' | 'md';
+}
+
+const { variant = 'lockup', theme = 'light', size = 'md' } = Astro.props;
+const strokeColor = theme === 'dark' ? '#FFFDF9' : '#173C49';
+const accentOcean = theme === 'dark' ? '#D9EEF1' : '#28758D';
+const sunColor = '#EF875F';
+const iconPx = size === 'sm' ? 32 : 38;
+---
+
+<span class={`brand-logo brand-logo--${theme} brand-logo--${size}`}>
+  <svg
+    width={iconPx}
+    height={iconPx}
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+    class="brand-logo__mark"
+  >
+    <path
+      d="M14 52V28C14 18.059 22.059 10 32 10C41.941 10 50 18.059 50 28V52"
+      stroke={strokeColor}
+      stroke-width="4.5"
+      stroke-linecap="round"
+    />
+    <circle cx="32" cy="27" r="6.5" fill={sunColor} />
+    <path d="M16 37H48" stroke={accentOcean} stroke-width="3" stroke-linecap="round" />
+    <path
+      d="M21 52C25 45 28.5 40 32 37C35.5 40 39 45 43 52"
+      stroke={accentOcean}
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M12 52H52" stroke={strokeColor} stroke-width="3.5" stroke-linecap="round" />
+  </svg>
+  {
+    variant === 'lockup' && (
+      <span class="brand-logo__text">
+        <span class="brand-logo__cn">翻墙推荐</span>
+        <span class="brand-logo__en">FanQiang Guide</span>
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1;
+  }
+  .brand-logo__mark {
+    flex-shrink: 0;
+  }
+  .brand-logo__text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .brand-logo__cn {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    color: var(--brand-deep);
+  }
+  .brand-logo--sm .brand-logo__cn {
+    font-size: 1.02rem;
+  }
+  .brand-logo__en {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mist);
+    font-weight: 600;
+  }
+  .brand-logo--dark .brand-logo__cn {
+    color: #FFFDF9;
+  }
+  .brand-logo--dark .brand-logo__en {
+    color: #D9EEF1;
+  }
+</style>

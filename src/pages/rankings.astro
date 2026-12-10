@@ -1,0 +1,200 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PromoCopyButton from '@/components/PromoCopyButton.astro';
+import { SITE } from '@/data/site';
+import { BRANDS } from '@/data/brands';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026翻墙机场与梯子推荐排行榜',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: `${SITE.url}/brands/#${b.id}`,
+  })),
+};
+---
+
+<BaseLayout
+  title={`2026机场排行榜｜30家翻墙机场与梯子推荐名录｜${SITE.name}`}
+  description="汇总本期收录的30家翻墙机场品牌，前六位重点品牌提供深度评测与套餐对照，全部官网入口与优惠码均经核对。"
+  canonicalPath="/rankings/"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span aria-current="page">机场排行榜</span>
+      </nav>
+      <h1>2026热门翻墙机场排行榜（共 {BRANDS.length} 家）</h1>
+      <p class="page-hero__desc">
+        前六位为本期编辑重点推荐顺序，第 7–30 位按固定名录顺序稳定呈现。点击「官网入口」直达品牌原始页面，前六位提供独立深度评测。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad" data-pagefind-body>
+    <div class="container">
+      <div class="rank-cards">
+        {
+          BRANDS.map((brand) => {
+            const p = brand.plans[0];
+            return (
+              <article class={`rank-item ${brand.isTopSix ? 'rank-item--top' : ''}`}>
+                <div class="rank-item__num">{String(brand.rank).padStart(2, '0')}</div>
+                <div class="rank-item__main">
+                  <div class="rank-item__head">
+                    <h2>{brand.name}</h2>
+                    <span class="rank-item__en">{brand.enName}</span>
+                    {brand.isTopSix && <span class="rank-badge">重点推荐</span>}
+                  </div>
+                  <p class="rank-item__summary">{brand.summary}</p>
+                  <div class="rank-item__meta">
+                    <span>代表套餐：{p.name}（{p.priceDisplay} · {p.trafficDisplay}）</span>
+                    {brand.foundedYear && <span>收录年份：{brand.foundedYear}</span>}
+                  </div>
+                </div>
+                <div class="rank-item__side">
+                  {brand.promoCode && (
+                    <PromoCopyButton code={brand.promoCode} note={brand.promoNote} />
+                  )}
+                  <div class="rank-item__btns">
+                    {brand.reviewSlug ? (
+                      <a href={brand.reviewSlug} class="btn btn-outline btn-sm">查看评测</a>
+                    ) : (
+                      <a href={`/brands/#${brand.id}`} class="btn btn-outline btn-sm">品牌档案</a>
+                    )}
+                    <a
+                      href={brand.officialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      class="btn btn-primary btn-sm"
+                    >
+                      前往官网 →
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-block: 36px 28px;
+    background: linear-gradient(180deg, var(--bg-sand) 0%, var(--bg-ivory) 100%);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .breadcrumbs {
+    display: flex;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--text-mist);
+    margin-bottom: 12px;
+  }
+  .page-hero h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    color: var(--brand-deep);
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+  }
+  .page-hero__desc {
+    margin: 0;
+    max-width: 720px;
+    color: var(--text-muted);
+  }
+  .rank-cards {
+    display: grid;
+    gap: 14px;
+  }
+  .rank-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg-warm);
+    border: 1px solid var(--border-light);
+    align-items: center;
+  }
+  .rank-item--top {
+    border-color: rgba(40, 117, 141, 0.35);
+    background: linear-gradient(120deg, #fffdf9 0%, #f6efe3 100%);
+  }
+  @media (min-width: 900px) {
+    .rank-item {
+      grid-template-columns: 56px 1fr auto;
+      gap: 22px;
+    }
+  }
+  .rank-item__num {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brand-ocean);
+  }
+  .rank-item__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .rank-item__head h2 {
+    margin: 0;
+    font-size: 1.18rem;
+    color: var(--brand-deep);
+  }
+  .rank-item__en {
+    font-size: 0.82rem;
+    color: var(--text-mist);
+  }
+  .rank-badge {
+    padding: 2px 9px;
+    border-radius: 9999px;
+    background: rgba(239, 135, 95, 0.16);
+    color: var(--accent-deep);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .rank-item__summary {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+    color: var(--text-main);
+  }
+  .rank-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .rank-item__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  @media (min-width: 900px) {
+    .rank-item__side {
+      align-items: flex-end;
+    }
+  }
+  .rank-item__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-sm {
+    min-height: 38px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+  }
+</style>

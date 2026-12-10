@@ -1,0 +1,234 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { SITE, FOOTER_COLUMNS } from '@/data/site';
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <svg
+    class="site-footer__silhouette"
+    viewBox="0 0 1440 220"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M0 160 Q280 120 560 155 T1080 145 Q1280 130 1440 155 L1440 220 L0 220 Z"
+      fill="rgba(40, 117, 141, 0.05)"
+    />
+    <path
+      d="M1110 220 V110 C1110 68 1144 34 1186 34 C1228 34 1262 68 1262 110 V220"
+      fill="none"
+      stroke="rgba(40, 117, 141, 0.12)"
+      stroke-width="2"
+    />
+  </svg>
+
+  <div class="container site-footer__inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-brand__logo" aria-label="返回翻墙推荐首页">
+          <BrandLogo variant="lockup" theme="light" size="md" />
+        </a>
+        <p class="footer-brand__tagline">{SITE.tagline}</p>
+        <p class="footer-brand__desc">
+          专注于翻墙软件、机场梯子、VPN、代理客户端与网络线路的实用中文指南。所有品牌套餐与官网入口均按原始核对口径整理，不虚构测速与排名数据。
+        </p>
+        <p class="footer-brand__contact">
+          反馈与纠错：{SITE.contactEmail}
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col__title">核心导航</h3>
+        <ul class="footer-col__list">
+          {
+            FOOTER_COLUMNS.coreNav.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col__title">知识与服务</h3>
+        <ul class="footer-col__list">
+          {
+            FOOTER_COLUMNS.knowledgeService.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom__links">
+        {
+          FOOTER_COLUMNS.bottomLinks.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))
+        }
+      </div>
+      <div class="footer-bottom__meta">
+        <span>{SITE.copyright}</span>
+        <button type="button" class="back-top-btn" data-back-to-top aria-label="返回页面顶部">
+          返回顶部 ↑
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const backTopBtn = document.querySelector('[data-back-to-top]');
+  backTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--bg-sand) 0%, #ebe1cf 100%);
+    border-top: 1px solid var(--border-light);
+    padding-block: 56px 32px;
+    margin-top: 64px;
+  }
+
+  .site-footer__silhouette {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 180px;
+    pointer-events: none;
+  }
+
+  .site-footer__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(23, 60, 73, 0.12);
+  }
+
+  @media (min-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+    }
+  }
+
+  .footer-brand__tagline {
+    margin: 14px 0 8px;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--brand-deep);
+    font-size: 1.05rem;
+  }
+
+  .footer-brand__desc {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 440px;
+  }
+
+  .footer-brand__contact {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-mist);
+  }
+
+  .footer-col__title {
+    margin: 0 0 14px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--brand-deep);
+  }
+
+  .footer-col__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .footer-col__list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 0.92rem;
+    color: var(--text-main);
+  }
+
+  .footer-col__list a:hover {
+    color: var(--brand-ocean);
+  }
+
+  .footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  @media (min-width: 860px) {
+    .footer-bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .footer-bottom__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 0.88rem;
+  }
+
+  .footer-bottom__links a {
+    color: var(--text-muted);
+  }
+
+  .footer-bottom__links a:hover {
+    color: var(--brand-deep);
+  }
+
+  .footer-bottom__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.84rem;
+    color: var(--text-mist);
+  }
+
+  .back-top-btn {
+    padding: 6px 14px;
+    min-height: 36px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(23, 60, 73, 0.18);
+    background: rgba(255, 253, 249, 0.8);
+    color: var(--brand-deep);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .back-top-btn:hover {
+    border-color: var(--brand-ocean);
+    color: var(--brand-ocean);
+  }
+</style>

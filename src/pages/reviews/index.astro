@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+
+const reviews = await getCollection('articles', ({ data }) => data.category === 'reviews' && data.status !== 'draft');
+---
+
+<BaseLayout
+  title={`机场品牌深度评测｜快狸、极连云、光年梯等6家评测｜${SITE.name}`}
+  description="首批6家重点机场品牌深度评测，逐家分析套餐结构、流量成本、客户端兼容性与购买注意事项。"
+  canonicalPath="/reviews/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span aria-current="page">品牌评测</span>
+      </nav>
+      <h1>机场品牌深度评测</h1>
+      <p class="page-hero__desc">
+        优先完成前六顺位品牌（快狸、极连云、光年梯、大佬云、光速云、暮光加速）深度评测，其余 24 家品牌可在 <a href="/brands/">全部品牌名录</a> 查看档案。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="review-grid">
+        {
+          reviews.map((r) => (
+            <a href={r.data.permalink} class="review-card">
+              <span class="review-card__kicker">{r.data.categoryLabel}</span>
+              <h2>{r.data.title}</h2>
+              <p>{r.data.description}</p>
+              <span class="review-card__cta">阅读完整评测 →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 36px 28px; background: linear-gradient(180deg, var(--bg-sand) 0%, var(--bg-ivory) 100%); border-bottom: 1px solid var(--border-light); }
+  .breadcrumbs { display: flex; gap: 8px; font-size: 0.86rem; color: var(--text-mist); margin-bottom: 12px; }
+  .page-hero h1 { margin: 0 0 10px; font-family: var(--font-serif); color: var(--brand-deep); }
+  .page-hero__desc { margin: 0; color: var(--text-muted); max-width: 720px; }
+  .review-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 768px) { .review-grid { grid-template-columns: repeat(2, 1fr); } }
+  .review-card { padding: 24px; border-radius: var(--radius-md); background: var(--bg-warm); border: 1px solid var(--border-light); color: var(--text-main); display: flex; flex-direction: column; gap: 10px; }
+  .review-card__kicker { font-size: 0.76rem; font-weight: 700; color: var(--brand-ocean); }
+  .review-card h2 { margin: 0; font-family: var(--font-serif); font-size: 1.22rem; color: var(--brand-deep); }
+  .review-card p { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+  .review-card__cta { margin-top: auto; font-weight: 600; color: var(--brand-ocean); font-size: 0.9rem; }
+</style>

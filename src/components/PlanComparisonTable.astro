@@ -1,0 +1,252 @@
+---
+import { BRANDS, type PlanCycle } from '@/data/brands';
+
+interface Props {
+  limit?: number;
+  defaultCycle?: 'all' | 'monthly' | 'annual' | 'one_time';
+}
+
+const { limit, defaultCycle = 'all' } = Astro.props;
+
+const cycleOrder: Record<PlanCycle, number> = {
+  monthly: 1,
+  annual: 2,
+  one_time: 3,
+  unknown: 4,
+};
+
+const allRows = BRANDS.flatMap((brand) =>
+  brand.plans.map((plan) => ({
+    brandId: brand.id,
+    brandRank: brand.rank,
+    brandName: brand.name,
+    officialUrl: brand.officialUrl,
+    promoCode: brand.promoCode,
+    plan,
+  }))
+).sort((a, b) => {
+  const co = cycleOrder[a.plan.cycle] - cycleOrder[b.plan.cycle];
+  if (co !== 0) return co;
+  return a.brandRank - b.brandRank;
+});
+
+const rows = limit ? allRows.slice(0, limit) : allRows;
+---
+
+<div class="plan-table-wrap" data-plan-filter-root>
+  <div class="plan-filter-bar" role="tablist" aria-label="按付款周期筛选套餐">
+    <button
+      type="button"
+      class={`plan-tab ${defaultCycle === 'all' ? 'is-active' : ''}`}
+      data-cycle-tab="all"
+    >
+      全部周期
+    </button>
+    <button
+      type="button"
+      class={`plan-tab ${defaultCycle === 'monthly' ? 'is-active' : ''}`}
+      data-cycle-tab="monthly"
+    >
+      月付套餐
+    </button>
+    <button
+      type="button"
+      class={`plan-tab ${defaultCycle === 'annual' ? 'is-active' : ''}`}
+      data-cycle-tab="annual"
+    >
+      年付套餐
+    </button>
+    <button
+      type="button"
+      class={`plan-tab ${defaultCycle === 'one_time' ? 'is-active' : ''}`}
+      data-cycle-tab="one_time"
+    >
+      一次性 / 不限时
+    </button>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>品牌</th>
+          <th>套餐名称</th>
+          <th>实际价格</th>
+          <th>付款周期</th>
+          <th>流量额度</th>
+          <th>重置规则</th>
+          <th>入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr data-plan-cycle={row.plan.cycle}>
+              <td>
+                <a href={`/brands/#${row.brandId}`} class="plan-brand-link">
+                  <strong>{row.brandName}</strong>
+                </a>
+                {row.promoCode && (
+                  <span class="plan-promo-tag">券 {row.promoCode}</span>
+                )}
+              </td>
+              <td>
+                <span>{row.plan.name}</span>
+                {row.plan.notes && <div class="plan-note">{row.plan.notes}</div>}
+              </td>
+              <td class="plan-price">{row.plan.priceDisplay}</td>
+              <td>
+                <span class={`cycle-pill cycle-pill--${row.plan.cycle}`}>
+                  {row.plan.cycleLabel}
+                </span>
+              </td>
+              <td>{row.plan.trafficDisplay}</td>
+              <td class="plan-reset">{row.plan.resetRule}</td>
+              <td>
+                <a
+                  href={row.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  class="plan-cta"
+                >
+                  前往官网 →
+                </a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-plan-filter-root]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll('[data-cycle-tab]'));
+    const rows = Array.from(root.querySelectorAll('tbody tr'));
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const cycle = tab.getAttribute('data-cycle-tab') || 'all';
+        tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+        rows.forEach((row) => {
+          const rc = row.getAttribute('data-plan-cycle');
+          (row as HTMLElement).style.display =
+            cycle === 'all' || rc === cycle ? '' : 'none';
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .plan-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .plan-tab {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-light);
+    background: var(--bg-warm);
+    color: var(--text-main);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 180ms ease;
+  }
+
+  .plan-tab:hover {
+    border-color: var(--brand-ocean);
+    color: var(--brand-ocean);
+  }
+
+  .plan-tab.is-active {
+    background: var(--brand-deep);
+    border-color: var(--brand-deep);
+    color: #fff;
+  }
+
+  .plan-brand-link {
+    color: var(--brand-deep);
+  }
+
+  .plan-promo-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: rgba(239, 135, 95, 0.16);
+    color: var(--accent-deep);
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  .plan-note {
+    font-size: 0.78rem;
+    color: var(--text-mist);
+    margin-top: 2px;
+  }
+
+  .plan-price {
+    font-weight: 700;
+    color: var(--accent-deep);
+    white-space: nowrap;
+  }
+
+  .cycle-pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cycle-pill--monthly {
+    background: rgba(40, 117, 141, 0.12);
+    color: var(--brand-deep);
+  }
+
+  .cycle-pill--annual {
+    background: rgba(239, 135, 95, 0.18);
+    color: var(--accent-deep);
+  }
+
+  .cycle-pill--one_time {
+    background: var(--bg-sand);
+    color: var(--brand-deep);
+  }
+
+  .cycle-pill--unknown {
+    background: rgba(113, 133, 138, 0.14);
+    color: var(--text-muted);
+  }
+
+  .plan-reset {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .plan-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(40, 117, 141, 0.1);
+    color: var(--brand-deep);
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .plan-cta:hover {
+    background: var(--brand-deep);
+    color: #fff;
+  }
+</style>

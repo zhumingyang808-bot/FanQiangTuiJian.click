@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+import { PROXY_CLIENTS } from '@/data/clients';
+
+const clientArticles = await getCollection('articles', ({ data }) => data.category === 'clients' && data.status !== 'draft');
+---
+
+<BaseLayout
+  title={`代理客户端教程｜Windows、macOS、iPhone与Android配置｜${SITE.name}`}
+  description="汇总 Clash Verge Rev、Shadowrocket、FlClash、v2rayNG 与 Mihomo 核心的下载渠道、订阅导入与分流配置教程。"
+  canonicalPath="/clients/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span aria-current="page">客户端教程</span>
+      </nav>
+      <h1>代理客户端安装与配置教程</h1>
+      <p class="page-hero__desc">
+        先区分「代理客户端」「代理核心」与「机场服务」，再按你的设备系统选择对应教程。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="grid-cards">
+        {
+          clientArticles.map((a) => (
+            <a href={a.data.permalink} class="item-card">
+              <span class="item-card__tag">{a.data.categoryLabel}</span>
+              <h2>{a.data.title}</h2>
+              <p>{a.data.description}</p>
+              <span class="item-card__cta">查看教程 →</span>
+            </a>
+          ))
+        }
+      </div>
+
+      <h2 style="margin: 48px 0 18px; font-family: var(--font-serif); color: var(--brand-deep);">常用客户端与核心发布渠道</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>软件名称</th>
+              <th>角色</th>
+              <th>支持平台</th>
+              <th>授权/费用</th>
+              <th>官方渠道</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              PROXY_CLIENTS.map((c) => (
+                <tr>
+                  <td><strong>{c.name}</strong></td>
+                  <td>{c.role}</td>
+                  <td>{c.platforms.join(' / ')}</td>
+                  <td>{c.licenseOrPrice}</td>
+                  <td>{c.officialChannel}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 36px 28px; background: linear-gradient(180deg, var(--bg-sand) 0%, var(--bg-ivory) 100%); border-bottom: 1px solid var(--border-light); }
+  .breadcrumbs { display: flex; gap: 8px; font-size: 0.86rem; color: var(--text-mist); margin-bottom: 12px; }
+  .page-hero h1 { margin: 0 0 10px; font-family: var(--font-serif); color: var(--brand-deep); }
+  .page-hero__desc { margin: 0; color: var(--text-muted); max-width: 720px; }
+  .grid-cards { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 768px) { .grid-cards { grid-template-columns: repeat(2, 1fr); } }
+  .item-card { padding: 22px; border-radius: var(--radius-md); background: var(--bg-warm); border: 1px solid var(--border-light); color: var(--text-main); display: flex; flex-direction: column; gap: 8px; }
+  .item-card__tag { font-size: 0.76rem; font-weight: 700; color: var(--brand-ocean); }
+  .item-card h2 { margin: 0; font-family: var(--font-serif); font-size: 1.18rem; color: var(--brand-deep); }
+  .item-card p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+  .item-card__cta { margin-top: auto; font-weight: 600; color: var(--brand-ocean); font-size: 0.88rem; }
+</style>

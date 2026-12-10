@@ -1,0 +1,42 @@
+:root {
+  /* 第六部分｜专属色彩体系 */
+  --bg-ivory: #FCFAF6;
+  --bg-warm: #FFFDF9;
+  --bg-sand: #F3EBDD;
+  --bg-sky: #D9EEF1;
+
+  --brand-ocean: #28758D;
+  --brand-deep: #173C49;
+  --brand-hover: #175C70;
+
+  --accent-sunset: #EF875F;
+  --accent-deep: #B84B27;
+
+  --text-main: #1C333D;
+  --text-muted: #52676E;
+  --text-mist: #71858A;
+  --border-light: #E3E7E5;
+
+  /* Typography */
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Radii */
+  --container-max: 1380px;
+  --article-max: 760px;
+  --sidebar-width: 300px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  /* Shadows (subtle natural light, no heavy black shadows) */
+  --shadow-soft: 0 10px 30px -10px rgba(23, 60, 73, 0.08);
+  --shadow-float: 0 18px 42px -12px rgba(23, 60, 73, 0.14);
+
+  /* Motion */
+  --ease-natural: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+}

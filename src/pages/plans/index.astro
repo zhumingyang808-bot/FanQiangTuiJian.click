@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PlanComparisonTable from '@/components/PlanComparisonTable.astro';
+import ChartsShowcase from '@/components/ChartsShowcase.astro';
+import { SITE } from '@/data/site';
+
+const planArticles = (await getCollection('articles', ({ data }) => data.category === 'plans' && data.status !== 'draft'));
+---
+
+<BaseLayout
+  title={`机场套餐价格库｜月付、年付与一次性不限时套餐对比｜${SITE.name}`}
+  description="按月付、年付与一次性不限时周期分类呈现30家机场套餐价格、流量额度与重置规则，附4篇消费决策指南。"
+  canonicalPath="/plans/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span aria-current="page">套餐价格库</span>
+      </nav>
+      <h1>机场套餐价格库与消费决策</h1>
+      <p class="page-hero__desc">
+        所有套餐按「月付 → 年付 → 一次性」顺序排列，严格区分每月重置流量与不限时总流量。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad" data-pagefind-body>
+    <div class="container">
+      <PlanComparisonTable />
+      <div style="margin-top: 40px;">
+        <ChartsShowcase />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" style="background: var(--bg-sand);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">套餐决策专题</span>
+        <h2 class="section-title">套餐选购与流量估算指南</h2>
+      </div>
+      <div class="guide-grid">
+        {
+          planArticles.map((a) => (
+            <a href={a.data.permalink} class="guide-card">
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+              <span>阅读全文 →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-block: 36px 28px;
+    background: linear-gradient(180deg, var(--bg-sand) 0%, var(--bg-ivory) 100%);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .breadcrumbs { display: flex; gap: 8px; font-size: 0.86rem; color: var(--text-mist); margin-bottom: 12px; }
+  .page-hero h1 { margin: 0 0 10px; font-family: var(--font-serif); color: var(--brand-deep); }
+  .page-hero__desc { margin: 0; color: var(--text-muted); max-width: 720px; }
+  .guide-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 768px) { .guide-grid { grid-template-columns: repeat(2, 1fr); } }
+  .guide-card {
+    padding: 22px;
+    border-radius: var(--radius-md);
+    background: var(--bg-warm);
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .guide-card h3 { margin: 0; font-family: var(--font-serif); font-size: 1.15rem; color: var(--brand-deep); }
+  .guide-card p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+  .guide-card span { margin-top: auto; font-weight: 600; color: var(--brand-ocean); font-size: 0.88rem; }
+</style>

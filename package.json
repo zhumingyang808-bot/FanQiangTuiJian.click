@@ -1,0 +1,27 @@
+{
+  "name": "fanqiangtuijian-click",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro dev --port 4321",
+    "build": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro build && pagefind --site dist",
+    "build:prod": "cross-env ASTRO_TELEMETRY_DISABLED=1 PUBLIC_INDEXABLE=true astro build --outDir dist-prod && pagefind --site dist-prod",
+    "preview": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro preview --port 4321",
+    "check": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "audit:content": "node scripts/audit-content.mjs",
+    "audit:site": "node scripts/audit-site.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.0.0",
+    "@astrojs/rss": "^4.0.0",
+    "@astrojs/sitemap": "^3.2.0",
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "cross-env": "^7.0.3",
+    "pagefind": "^1.3.0",
+    "typescript": "^5.7.2"
+  }
+}

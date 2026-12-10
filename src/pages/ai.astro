@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+import { TOP_SIX_BRANDS } from '@/data/brands';
+---
+
+<BaseLayout
+  title={`AI网络与海外流媒体专题｜ChatGPT、Gemini、Claude使用条件｜${SITE.name}`}
+  description="说明 ChatGPT、Claude、Gemini 等 AI 工具及 YouTube、Netflix、Disney+ 对出口地区、IP 稳定性与客户端分流的具体要求。"
+  canonicalPath="/ai/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span aria-current="page">AI网络专题</span>
+      </nav>
+      <h1>AI 工具与海外流媒体网络专题</h1>
+      <p class="page-hero__desc">
+        使用 ChatGPT、Gemini、Claude 或观看海外流媒体时，稳定固定地区与干净的规则分流比频繁切换节点更重要。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad" data-pagefind-body>
+    <div class="container">
+      <div class="ai-grid">
+        <div class="ai-card">
+          <h2>AI 工具网络核心条件</h2>
+          <ul>
+            <li><strong>支持地区：</strong>优先使用美国、日本、新加坡、台湾或欧洲支持地区节点，避开未开放区域。</li>
+            <li><strong>固定出口：</strong>开启规则分流后，将 AI 域名固定在单一稳定节点，避免自动测速频繁切换导致触发风控或人机验证。</li>
+            <li><strong>客户端模式：</strong>桌面端命令行或官方桌面客户端无法走系统代理时，建议开启 TUN 模式。</li>
+          </ul>
+          <a href="/knowledge/ai-network-guide/" class="btn btn-primary">阅读《AI网络使用条件与限制》→</a>
+        </div>
+
+        <div class="ai-card">
+          <h2>流媒体与流量规划</h2>
+          <ul>
+            <li><strong>流量消耗：</strong>1080p 视频每小时约 1.5–3GB，4K 视频每小时可达 5–7GB。</li>
+            <li><strong>节点地区：</strong>YouTube、Netflix 与 Disney+ 的片库随出口地区变化。</li>
+            <li><strong>排查入口：</strong>若已连接代理但仍无法打开 AI 或流媒体，可按规则与 DNS 顺序排查。</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="/knowledge/streaming-guide/" class="btn btn-outline">流媒体指南 →</a>
+            <a href="/troubleshooting/connected-no-access/" class="btn btn-outline">打不开AI排查 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-brand-note">
+        <h3>参考品牌入口</h3>
+        <p>资料中快狸（含 AI 与流媒体适配说明，节点覆盖香港、台湾、日本、新加坡、美国等 60+）及星岛梦等品牌均在名录中可核对。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/reviews/kuaili/" class="btn btn-outline btn-sm">查看快狸评测</a>
+          <a href={TOP_SIX_BRANDS[0].officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">前往快狸官网 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 36px 28px; background: linear-gradient(180deg, var(--bg-sky) 0%, var(--bg-ivory) 100%); border-bottom: 1px solid var(--border-light); }
+  .breadcrumbs { display: flex; gap: 8px; font-size: 0.86rem; color: var(--text-mist); margin-bottom: 12px; }
+  .page-hero h1 { margin: 0 0 10px; font-family: var(--font-serif); color: var(--brand-deep); }
+  .page-hero__desc { margin: 0; color: var(--text-muted); max-width: 720px; }
+  .ai-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 820px) { .ai-grid { grid-template-columns: 1fr 1fr; } }
+  .ai-card { padding: 26px; border-radius: var(--radius-md); background: var(--bg-warm); border: 1px solid var(--border-light); display: flex; flex-direction: column; gap: 14px; }
+  .ai-card h2 { margin: 0; font-family: var(--font-serif); color: var(--brand-deep); }
+  .ai-card ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--text-main); }
+  .ai-brand-note { margin-top: 28px; padding: 22px; border-radius: var(--radius-md); background: var(--bg-sand); }
+  .ai-brand-note h3 { margin: 0 0 8px; color: var(--brand-deep); }
+  .ai-brand-note p { margin: 0 0 14px; color: var(--text-muted); }
+  .btn-sm { min-height: 38px; padding: 6px 14px; font-size: 0.86rem; }
+</style>
